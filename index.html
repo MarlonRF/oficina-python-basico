@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python do Zero para Arquitetura, Urbanismo e Design</title>
+<meta name="description" content="Um primeiro curso de Python para estudantes de Arquitetura, Urbanismo e Design, com exemplos de projeto: áreas, rampas, quadro de ambientes.">
+<link rel="icon" href="comum/icone.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Source+Sans+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root { --fundo: #ffffff; --lateral: #f6f8fa; --texto: #34343c; --suave: #6c6c6c; --linha: rgba(0,0,0,.09);
+  --cartao: #fafafa; --destaque: #C6930A; }
+html[data-tema="escuro"] { --fundo: #1b1b1e; --lateral: #1e1e1e; --texto: #afb0b1; --suave: #868686;
+  --linha: rgba(255,255,255,.09); --cartao: #222226; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 17px/1.7 'Source Sans Pro', system-ui, sans-serif; }
+a { color: var(--destaque); text-decoration: none; } a:hover { text-decoration: underline; }
+h1, h2, h3 { font-family: Lato, 'Source Sans Pro', sans-serif; color: var(--texto); line-height: 1.3; }
+h1 { font-size: 2.1rem; margin: .2em 0 .4em; } h2 { font-size: 1.5rem; margin-top: 2.2em; padding-bottom: .3em;
+  border-bottom: 1px solid var(--linha); }
+code { font-size: .9em; background: var(--cartao); padding: 1px 5px; border-radius: 4px; }
+.lateral { position: fixed; top: 0; left: 0; bottom: 0; width: 260px; background: var(--lateral);
+  border-right: 1px solid var(--linha); padding: 40px 28px; display: flex; flex-direction: column; }
+.lateral img { width: 96px; height: 96px; border-radius: 50%; }
+.lateral .nome { font: 900 1.5rem Lato, sans-serif; margin-top: 14px; color: var(--texto); }
+.lateral .sub { font-style: italic; color: var(--suave); font-size: .95rem; margin: 6px 0 26px; }
+.lateral nav a { display: block; padding: 7px 0; color: var(--texto); font-weight: 600; letter-spacing: .06em;
+  text-transform: uppercase; font-size: .86rem; }
+.lateral nav a:hover { color: var(--destaque); text-decoration: none; }
+.lateral .fim { margin-top: auto; }
+#botao-tema { background: none; border: 1px solid var(--linha); color: var(--texto); border-radius: 18px;
+  padding: 5px 14px; cursor: pointer; font: 600 .85rem 'Source Sans Pro', sans-serif; }
+main { margin-left: 260px; max-width: 860px; padding: 48px 56px 80px; }
+.chamada { font-size: 1.12rem; }
+.botao { display: inline-block; background: var(--destaque); color: #fff; padding: 9px 22px; border-radius: 6px;
+  font-weight: 700; margin-top: 8px; } .botao:hover { text-decoration: none; opacity: .9; }
+.etapa { margin: 26px 0 8px; } .etapa h3 { margin: 0; font-size: 1.12rem; }
+.etapa p { margin: 2px 0 8px; color: var(--suave); }
+.aulas { list-style: none; padding: 0; margin: 0; }
+.aulas li { display: flex; gap: 14px; align-items: baseline; padding: 9px 14px; border-radius: 6px; }
+.aulas li:nth-child(odd) { background: var(--cartao); }
+.aulas .num { font: 700 .9rem Lato, sans-serif; color: var(--destaque); min-width: 26px; }
+.aulas .tempo { margin-left: auto; color: var(--suave); font-size: .9rem; white-space: nowrap; }
+footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--linha); color: var(--suave); font-size: .9rem; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; margin: 14px 0; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+th { color: var(--destaque); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+@media (max-width: 900px) { .lateral { position: static; width: auto; border-right: 0;
+  border-bottom: 1px solid var(--linha); padding: 24px; } main { margin-left: 0; padding: 28px 20px 60px; } }
+@media print { html { --fundo: #fff; --lateral: #fff; --texto: #222; --suave: #555; --cartao: #f4f4f4; }
+  .lateral { display: none; } main { margin: 0; padding: 0; } #botao-tema { display: none; } }
+</style>
+<script>
+(() => {
+  const CHAVE = "curso-tema";
+  const ler = () => { try { return localStorage.getItem(CHAVE); } catch (e) { return null; } };
+  const atual = () => ler() || (matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro");
+  const aplicar = (t) => { document.documentElement.dataset.tema = t;
+    const b = document.getElementById("botao-tema"); if (b) b.textContent = t === "escuro" ? "☀ Tema claro" : "☾ Tema escuro"; };
+  aplicar(atual());
+  window.addEventListener("beforeprint", () => { document.documentElement.dataset.tema = "claro"; });
+  window.addEventListener("afterprint", () => aplicar(atual()));
+  document.addEventListener("DOMContentLoaded", () => {
+    aplicar(atual());
+    const b = document.getElementById("botao-tema");
+    if (b) b.onclick = () => { const t = atual() === "escuro" ? "claro" : "escuro";
+      try { localStorage.setItem(CHAVE, t); } catch (e) {} aplicar(t); };
+  });
+})();
+</script>
+</head><body>
+<aside class="lateral"><a href="./"><img src="comum/icone.png" alt=""></a>
+<a class="nome" href="./">Python do Zero</a><div class="sub">CESAD - FAUUSP</div>
+<nav><a href="#inicio">Início</a><a href="#aulas">Aulas</a><a href="#como">Como funciona</a><a href="#sobre">Sobre</a></nav><div class="fim"><button id="botao-tema" type="button"></button></div></aside>
+<main>
+<section id="inicio"><h1>Python do Zero para Arquitetura, Urbanismo e Design</h1>
+<p class="chamada">Um primeiro curso de Python para estudantes de Arquitetura, Urbanismo e Design, com exemplos de projeto: áreas, rampas, quadro de ambientes. São 13 aulas, cerca de
+15 horas no total, e 3 páginas de consulta.</p>
+<p><span class="markdown prose dark:prose-invert contents"><span class="paragraph">Para quem nunca programou. Basta a matemática do Ensino Médio e um navegador.</span></span></p>
+<a class="botao" href="00_Comece_por_aqui/">Comece pela aula 00</a></section>
+<section id="como"><h2>Como funciona</h2>
+<ul>
+<li>Cada aula é uma página que <b>roda no seu navegador</b>, sem instalar nada. Os códigos da aula rodam sozinhos e mostram o resultado logo abaixo.</li>
+<li>Nos <b>exercícios</b>, você escreve na caixa e clica em <b>Rodar</b>.</li>
+<li>No fim de cada seção com código há um <b>laboratório</b>: copie qualquer trecho da seção, cole, mude e rode à vontade, sem estragar a aula.</li>
+<li>O que você escreve fica só na aba aberta. Para guardar, use <b>Baixar meu código</b> ou <b>Salvar como PDF</b>.</li>
+<li>Na primeira vez, cada página leva até um minuto para carregar; depois, fica mais rápida.</li>
+</ul></section>
+<section id="aulas"><h2>Aulas</h2>
+<p>Siga na ordem. Travou 20 minutos no mesmo ponto? Abra a resposta sem culpa e siga.</p>
+<div class="etapa"><h3>Começar</h3><p>Como o curso funciona e as primeiras linhas de código.</p><ul class="aulas"><li><span class="num">00</span><a href="00_Comece_por_aqui/">Comece por aqui</a><span class="tempo">25 min</span></li><li><span class="num">01</span><a href="01_Mensagens_e_Variaveis/">Primeiras mensagens e variáveis</a><span class="tempo">60 min</span></li><li><span class="num">02</span><a href="02_Conversando_com_o_Programa/">Conversando com o programa</a><span class="tempo">50 min</span></li></ul></div><div class="etapa"><h3>Números e textos</h3><p>Contas, arredondamento e o trabalho com palavras.</p><ul class="aulas"><li><span class="num">03</span><a href="03_Numeros_e_Contas/">Números e contas</a><span class="tempo">70 min</span></li><li><span class="num">04</span><a href="04_Textos/">Textos</a><span class="tempo">70 min</span></li></ul></div><div class="etapa"><h3>Decidir e repetir</h3><p>if, listas, for e while.</p><ul class="aulas"><li><span class="num">05</span><a href="05_Decisoes/">Decisões</a><span class="tempo">70 min</span></li><li><span class="num">06</span><a href="06_Listas/">Listas</a><span class="tempo">70 min</span></li><li><span class="num">07</span><a href="07_Repeticao_For/">Repetição com for</a><span class="tempo">80 min</span></li><li><span class="num">08</span><a href="08_Repeticao_While/">Repetição com while</a><span class="tempo">60 min</span></li></ul></div><div class="etapa"><h3>Organizar o programa</h3><p>Dicionários, funções e bibliotecas.</p><ul class="aulas"><li><span class="num">09</span><a href="09_Dicionarios_e_Tuplas/">Dicionários e tuplas</a><span class="tempo">70 min</span></li><li><span class="num">10</span><a href="10_Funcoes/">Funções</a><span class="tempo">70 min</span></li><li><span class="num">11</span><a href="11_Bibliotecas/">Bibliotecas: código pronto</a><span class="tempo">60 min</span></li></ul></div><div class="etapa"><h3>Projeto final</h3><p>Um programa seu, planejado e construído do começo ao fim.</p><ul class="aulas"><li><span class="num">12</span><a href="12_Projeto_Final/">Projeto final</a><span class="tempo">cerca de 2 h 30</span></li></ul></div><div class="etapa"><h3>Para consultar e seguir adiante</h3><p>Deixe abertas em outra aba enquanto estuda.</p><ul class="aulas"><li><span class="num">A1</span><a href="A1_Colinha/">Colinha</a><span class="tempo">consulta</span></li><li><span class="num">A2</span><a href="A2_Dicionario_de_Erros/">Dicionário de erros</a><span class="tempo">consulta</span></li><li><span class="num">A3</span><a href="A3_Os_Quatro_Caminhos/">Os Quatro Caminhos: para onde ir depois</a><span class="tempo">40 min</span></li></ul></div></section>
+<section id="sobre"><h2>Sobre</h2>
+<p>Desenvolvido pelo CESAD - FAUUSP.</p>
+<p>As páginas são feitas com o <a href="https://marimo.io">marimo</a>, que roda Python no navegador com o
+<a href="https://pyodide.org">Pyodide</a>: as bibliotecas das aulas, como o matplotlib, funcionam direto na página.</p></section>
+
+<footer>Desenvolvido pelo CESAD - FAUUSP</footer></main>
+</body></html>
